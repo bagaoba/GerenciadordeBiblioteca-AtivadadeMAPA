@@ -1,16 +1,1 @@
- Matricula: 2503
- Nome: Pedro Bagatello Lima
- Curso: Engenharia de Software
- Telefone/WhatsApp: 19984309621
 
-|| Matricula: 501
-|| Nome: Alannis Giatti de Vargas
-|| Curso: Administracao
-|| Telefone/WhatsApp: 19943332834
-|| Data e hora do cadastro: 28/11/2026 14:32:18
-
-|| Matricula: 7777
-|| Nome: Ayla
-|| Curso: Culinaria
-|| Telefone/WhatsApp: 19999999999
-|| Data e hora do cadastro: 28/11/2026 14:42:22
