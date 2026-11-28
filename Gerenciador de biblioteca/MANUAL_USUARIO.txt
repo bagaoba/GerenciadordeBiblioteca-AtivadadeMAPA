@@ -1,0 +1,144 @@
+Manual do usuário — Gerenciador de Biblioteca
+
+1. Visão geral
+
+O programa permite cadastrar livros e usuários, registrar empréstimos e devoluções, renovar empréstimos, pesquisar registros e consultar relatórios. Os dados são guardados em arquivos .txt, portanto continuam disponíveis quando o programa é fechado.
+
+2. Iniciar o programa
+
+O programa procura livros.txt, usuarios.txt, emprestimos.txt e a pasta backups usando caminhos relativos à pasta de trabalho atual — não necessariamente à pasta onde está o arquivo .c.
+
+Mantenha os arquivos de dados e a pasta backups juntos e inicie o programa com essa pasta como diretório de trabalho. No Prompt de Comando do Windows, por exemplo:
+
+cd /d "C:\caminho\para\Gerenciador de biblioteca"
+gerenciador_biblioteca.exe
+
+Se os arquivos .txt ainda não existirem, o sistema inicia com as listas vazias e os cria ao salvar os primeiros registros. A pasta backups deve existir antes de salvar dados; o programa não a cria automaticamente.
+
+Ao iniciar, o sistema informa quantos usuários, livros e empréstimos foram carregados. Se os arquivos estiverem inválidos ou contiverem registros inconsistentes, o programa apresenta um erro e encerra para evitar trabalhar com dados incompletos.
+
+3. Menu principal
+
+Opção 1 — Cadastrar livro
+
+Opção 2 — Cadastrar usuário
+
+Opção 3 — Registrar empréstimo
+
+Opção 4 — Registrar devolução
+
+Opção 5 — Abrir relatórios e renovação
+
+Opção 6 — Pesquisar livros
+
+Opção 7 — Pesquisar usuários
+
+Opção 8 — Listar empréstimos ativos
+
+Opção 0 — Sair
+
+Digite o número da opção e pressione Enter. Depois das operações, pressione Enter quando solicitado para voltar ao menu. Uma opção inválida pode ser informada novamente no menu.
+
+4. Cadastrar livro
+
+Escolha 1 e informe:
+1. Código do livro — deve ser único.
+2. Título.
+3. Autor.
+4. Editora.
+5. Ano de publicação.
+6. Quantidade total de exemplares.
+Quando o cadastro é salvo, a quantidade disponível começa igual à quantidade total. O sistema não permite cadastrar mais de 100 livros.
+
+5. Cadastrar usuário
+
+Escolha 2 e informe:
+1. Matrícula — deve ser única.
+2. Nome.
+3. Curso.
+4. Telefone.
+A data e a hora do cadastro são preenchidas automaticamente com o relógio do computador. O sistema não permite cadastrar mais de 100 usuários.
+
+6. Registrar empréstimo
+
+Escolha 3 e informe:
+1. Código do empréstimo — deve ser único.
+2. Matrícula de um usuário já cadastrado.
+3. Código de um livro já cadastrado e com exemplares disponíveis.
+4. Data do empréstimo, informando dia, mês e ano.
+A data informada deve existir no calendário. O prazo inicial é de 7 dias corridos a partir da data do empréstimo. O empréstimo é registrado como ativo e a quantidade disponível do livro diminui em um. O limite total é de 500 empréstimos registrados.
+
+7. Registrar devolução
+
+Escolha 4 e digite o código do empréstimo. Apenas empréstimos ativos podem ser devolvidos. Ao registrar a devolução, o empréstimo passa a constar como devolvido e um exemplar volta a ficar disponível.
+
+O sistema não registra a data em que a devolução foi feita; mantém o status do empréstimo e as datas originalmente registradas.
+
+8. Relatórios e renovação
+
+Escolha 5 para abrir o submenu:
+
+Opção 1 — Listar livros mais emprestados
+
+Opção 2 — Listar usuários com empréstimos em atraso
+
+Opção 3 — Renovar empréstimo
+
+Opção 0 — Voltar ao menu principal
+
+Livros mais emprestados
+
+Mostra os livros que aparecem no histórico de empréstimos, em ordem decrescente de empréstimos. A contagem inclui empréstimos ativos e devolvidos.
+
+Usuários com empréstimos em atraso
+
+Considera apenas empréstimos ativos cuja data prevista de devolução seja anterior a hoje, conforme a data local do computador. Um empréstimo com vencimento hoje ainda não aparece como atrasado.
+
+Renovar empréstimo
+
+Informe o código do empréstimo. Ele precisa existir, estar ativo e não estar atrasado. Cada renovação acrescenta 7 dias à data prevista vigente; o prazo não é calculado novamente a partir da data original. O programa não define um limite de quantidade de renovações.
+
+9. Pesquisar e consultar
+
+Pesquisar livros — opção 6
+1. Pesquisa pelo código exato.
+2. Pesquisa por trecho do título.
+3. Pesquisa por trecho do autor.
+As pesquisas por título e autor não diferenciam maiúsculas de minúsculas e podem retornar mais de um resultado.
+
+Pesquisar usuários — opção 7
+1. Pesquisa pela matrícula exata.
+2. Pesquisa por trecho do nome.
+A pesquisa por nome não diferencia maiúsculas de minúsculas e pode retornar mais de um resultado.
+
+Listar empréstimos ativos — opção 8
+
+Exibe todos os empréstimos ativos, com usuário, livro, datas, quantidade de renovações e status.
+
+10. Entrada de dados
+
+Campos numéricos devem ser informados como números inteiros.
+
+Datas são solicitadas em campos separados: dia, mês e ano. Datas inválidas, inclusive dias inexistentes no mês, precisam ser corrigidas.
+
+Se um texto ultrapassar o tamanho aceito, o sistema avisa e solicita que seja digitado novamente.
+
+Informe códigos e matrículas únicos. Para os cadastros, use também quantidades e anos coerentes: o programa verifica que são números inteiros, mas não valida todas as regras de negócio desses valores.
+
+Se a entrada for encerrada durante uma operação, o cadastro, empréstimo, pesquisa ou renovação em andamento é cancelado.
+
+11. Arquivos e cópias de segurança
+
+Os arquivos de dados ficam na pasta de trabalho do programa:
+
+livros.txt — livros e quantidades de exemplares.
+
+usuarios.txt — usuários e data/hora de cadastro.
+
+emprestimos.txt — histórico, datas e status dos empréstimos.
+
+backups/ — cópias anteriores dos arquivos de dados.
+
+Antes de alterar um arquivo de dados, o programa guarda uma cópia .bak em backups. Há uma cópia por arquivo; ela é substituída pela versão anterior mais recente quando um novo backup é feito. As alterações de devolução e renovação também atualizam o histórico de empréstimos e preservam a versão anterior em backups/emprestimos.txt.bak.
+
+Não edite os .txt enquanto o programa estiver aberto. Para restaurar uma cópia manualmente, feche o programa, faça uma cópia de segurança dos arquivos atuais e copie o .bak desejado de backups para a pasta de trabalho, substituindo o arquivo correspondente e removendo a extensão .bak do nome restaurado.

@@ -1,0 +1,10 @@
+Codigo do emprestimo: 1
+Matricula do usuario: 2503
+Codigo do livro: 101
+Data do emprestimo - dia: 28
+Data do emprestimo - mes: 11
+Data do emprestimo - ano: 2026
+Data prevista de devolucao - dia: 5
+Data prevista de devolucao - mes: 12
+Data prevista de devolucao - ano: 2026
+Status: EMPRESTIMO_ATIVO

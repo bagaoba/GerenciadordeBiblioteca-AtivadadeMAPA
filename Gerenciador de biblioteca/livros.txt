@@ -1,0 +1,16 @@
+
+|| Codigo: 101
+|| Titulo: Turma da Monica Jovem
+|| Autor: Mauricio de Sousa
+|| Editora: Panini
+|| Ano de publicacao: 2007
+|| Total de exemplares: 6
+|| Exemplares disponiveis: 6
+
+|| Codigo: 202
+|| Titulo: Percy Jackson e o Ladrao de Raios
+|| Autor: Rick Riordan
+|| Editora: Miramax Books
+|| Ano de publicacao: 2008
+|| Total de exemplares: 2
+|| Exemplares disponiveis: 2
